@@ -3,7 +3,7 @@
  * Plugin Name:       Yoctobe Consent
  * Plugin URI:        https://github.com/yoctobe/yoctobe-consent
  * Description:       Light cookie banner that asks once. Holds videos and trackers until the visitor agrees, remembers the choice for a year, and works with popups, page caches, Polylang, WooCommerce and Google Consent Mode v2.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Author:            Yoctobe
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'YCC_VER' ) ) {
 	return;
 }
-define( 'YCC_VER', '1.0.1' );
+define( 'YCC_VER', '1.0.2' );
 define( 'YCC_FILE', __FILE__ );
 define( 'YCC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'YCC_URL', plugin_dir_url( __FILE__ ) );

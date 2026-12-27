@@ -184,13 +184,19 @@
   });
 
   /* Trackers run one after the other, in the order of the page. */
-  var busy = false;
+  var busy = false, ran = false;
   function run() {
     if (busy) return;
     var next = Array.prototype.filter.call(d.querySelectorAll('script[' + CAT + ']:not([data-kncc-injected])'), function (s) {
       return !s._ycc && (s.type === 'text/plain' || s.hasAttribute(SRC)) && ok(s.getAttribute(CAT));
     })[0];
-    if (!next) return;
+    if (!next) {
+      // Some of them set Google's defaults to "denied" again: repeat the visitor's choice after them.
+      if (ran && C.mode && choice) gtag('consent', 'update', modes(choice));
+      ran = false;
+      return;
+    }
+    ran = true;
     next._ycc = 1;
     var s = d.createElement('script'), src = next.getAttribute(SRC) || next.getAttribute('src');
     s.setAttribute('data-kncc-injected', '1');
