@@ -63,7 +63,7 @@ add_action( 'admin_post_ycc_save', function () {
 		}
 		$opt['banner_style']    = in_array( $in['banner_style'], array( 'corner', 'bar', 'modal' ), true ) ? $in['banner_style'] : 'corner';
 		$opt['text_style_mode'] = 'plugin' === $in['text_style_mode'] ? 'plugin' : 'theme';
-		$opt['policy_page_id']  = absint( $in['policy_page_id'] );
+		$opt['policy_page_id']  = isset( $in['policy_page_id'] ) ? absint( $in['policy_page_id'] ) : $opt['policy_page_id'];
 		$opt['rules']           = sanitize_textarea_field( $in['rules'] );
 	} else {
 		// Colours and layout are the same in every language.
@@ -172,7 +172,11 @@ function ycc_admin() {
 			<label><span><?php esc_html_e( 'Font', 'yoctobe-consent' ); ?></span><select name="text_style_mode">
 				<option value="theme"<?php selected( $s['text_style_mode'], 'theme' ); ?>>Same as the site</option><option value="plugin"<?php selected( $s['text_style_mode'], 'plugin' ); ?>>Plain system font</option>
 			</select></label>
-			<label><span><?php esc_html_e( 'Cookie policy page', 'yoctobe-consent' ); ?></span><?php wp_dropdown_pages( array( 'name' => 'policy_page_id', 'selected' => (int) $s['policy_page_id'], 'show_option_none' => '-', 'option_none_value' => 0 ) ); ?></label>
+			<label><span><?php esc_html_e( 'Cookie policy page', 'yoctobe-consent' ); ?></span><select name="policy_page_id"><option value="0">-</option>
+				<?php foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 500, 'orderby' => 'title', 'order' => 'ASC', 'lang' => '', 'suppress_filters' => false ) ) as $p ) : // Pages of every language. ?>
+				<option value="<?php echo (int) $p->ID; ?>"<?php selected( (int) $s['policy_page_id'], $p->ID ); ?>><?php echo esc_html( get_the_title( $p ) ); ?></option>
+				<?php endforeach; ?>
+			</select></label>
 			<?php foreach ( $f['colors'] as $k => $label ) : ?>
 			<label><span><?php echo esc_html( $label ); ?></span><input type="color" name="<?php echo esc_attr( $k ); ?>" value="<?php echo esc_attr( $s[ $k ] ); ?>"></label>
 			<?php endforeach; ?>
